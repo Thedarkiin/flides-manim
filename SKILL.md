@@ -215,6 +215,27 @@ When an idea has parameters or a shape to look at from several sides, a live fig
 - **Never freeze the page.** Heavy work (hundreds of draws) runs a few iterations per animation frame, not in the click handler. Avoid copying arrays inside inner loops. Measure: the click must return at once and no frame should exceed about 100 ms.
 
 
+## 4e. Choosing the tool for a moving figure
+
+Pick by what the audience must do with the figure, not by habit.
+
+| The figure… | Use | Why |
+|---|---|---|
+| tells a fixed story the speaker narrates (a derivation, a geometric construction, an algorithm step by step) | **Manim** clip | frame-perfect motion, typeset maths, plays the same every time |
+| lets the audience change a parameter or drag points in 2D (a few thousand marks or fewer) | **plain `<canvas>`** | no dependency, full control, nothing to load |
+| is a quick 2D sketch or generative drawing that would take long to write by hand (particles, flows, noise, physics toys) | **p5.js** | its drawing and math helpers save time |
+| is truly 3D and must be rotated or explored (surfaces, meshes, more than about 5,000 points) | **three.js** | GPU rendering, cameras, orbit controls |
+| is a data chart with axes, scales and animated updates | **d3** (scales, axes, transitions) or plain SVG | correct axes and ticks for free |
+
+Rules for any library in a deck:
+- **Vendor it, pinned.** Download one exact version into `js/` (never a CDN at talk time: the room's network fails). Licences allow it: p5.js LGPL-2.1, three.js MIT, d3 ISC.
+- **One figure per slide, alive only while its slide is.** Start it on `flides:stepenter`, stop it on `flides:stepleave`: p5 `loop()` / `noLoop()`, three.js render on demand (or `renderer.setAnimationLoop(null)` on leave). A deck that animates every hidden figure at once stutters on a laptop.
+- **p5.js in instance mode only** (`new p5(sketch, container)`): global mode takes over `setup`, `draw` and `mouseX` for the whole page and collides with the deck's scripts. Use `pixelDensity(2)` for a sharp canvas.
+- **three.js: create the renderer once and dispose it if the slide is removed.** Browsers allow only about 16 WebGL contexts per page; one renderer per figure, never one per arrival. Cap the pixel ratio (`renderer.setPixelRatio(Math.min(devicePixelRatio, 2))`), use flat colours from the deck palette (`MeshBasicMaterial`, or a single soft light), and set the background to `--bg` or transparent.
+- **Pointer coordinates inside a zoomed slide.** The slide sits in a CSS-scaled 3D transform, so a library's own mouse position can be off by the zoom factor. Always derive pointer positions from `canvas.getBoundingClientRect()` (screen to canvas pixels), for p5 (`mouseX`), three.js raycasting (normalised device coordinates) and plain canvas alike, and test a click on a known point.
+- **Keep the deck's look.** Same palette variables, the text font for any label, no default library styling (p5's grey background, three.js's black clear colour).
+- **Measure.** Frame times stay under about 16 ms while the figure runs, and the deck's navigation stays smooth around it.
+
 ## 5. Verify before handing over
 
 1. Serve the folder with any static server (for example `python -m http.server -d <deck>`) and open it in the browser preview. A `file://` page cannot be inspected. If the environment needs a server entry in a configuration file, adding it is fine; remove it afterwards.

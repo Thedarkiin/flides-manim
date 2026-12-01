@@ -19,7 +19,7 @@ Requirements: Python 3 with `fonttools` and `Pillow` (`pip install fonttools pil
 - **Natural motion.** One continuous zoom-and-pan between slides (van Wijk & Nuij's smooth path, the one behind `d3.interpolateZoom`): near slides glide, far ones rise to show the whole talk and come down. Reveals fade in place; text never jumps.
 - **Borders respected.** Every slide is a fixed frame inside a safe area: it never touches the screen's edges or runs under the progress bar. A layout check (`index.html?check`) flags anything outside its frame or box, overlapping blocks, text sticking out of its box, missing glyphs, and then flies to every slide to test the frame against the real window. Run it at 1280×720, 1920×1080 and your laptop's size.
 - **Manim done smoothly.** Beats of 1-2 s with ease-in-out, morphs instead of fades, 60 fps for continuous motion, clips that melt into the page and play when their slide arrives.
-- **Live figures.** Canvas figures the audience can play with (a 3D point cloud, a model playground), computing the real method, with seeded and honest simulations.
+- **Live figures.** Canvas figures the audience can play with (a 3D point cloud, a model playground), computing the real method, with seeded and honest simulations; a guide on when to use Manim, plain canvas, p5.js, three.js or d3, and how to keep them smooth inside a zooming deck.
 - **A layout on a spiral** (`tools/spiral.py`) instead of mechanical rows, an explorable overview (O), a progress bar with page numbers, backups for questions.
 - **Writing rules** that keep slides short, defined and defendable, and not machine-sounding.
 
