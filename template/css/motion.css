@@ -1,10 +1,10 @@
 /* MOTION, BAR, CONTROLS: load after house.css, with js/nav.js. Needs --bg --card --line --text --muted --accent --hi --alt --sans --hand. */
 /* ---------- motion: one smooth camera (js/nav.js); neighbours faint, more visible when the camera is high ---------- */
 #flides, #flides > div { transition-timing-function: cubic-bezier(.65, 0, .35, 1) !important; }
-.step { opacity: var(--dim, .12); transition: opacity 300ms ease; }
+.step { opacity: var(--dim, 0); transition: opacity 300ms ease; }   /* at rest only the current slide shows; neighbours appear during flights (nav.js sets --dim) */
 .step.active { opacity: 1; }
-.step.section { opacity: var(--dim, .12); }
-.step[data-fixed="1"]:not(.active):not(.section) { opacity: var(--dim, .12); }   /* backups dim like any neighbour */
+.step.section { opacity: var(--dim, 0); }
+.step[data-fixed="1"]:not(.active):not(.section) { opacity: var(--dim, 0); }   /* backups dim like any neighbour */
 body.exploring .step[data-fixed="1"], .flides-on-overview .step[data-fixed="1"] { opacity: 1; }   /* section titles dim like any neighbour: nothing half-visible at the screen's edge */
 .slide_step { opacity: 0; transform: none !important; filter: none; transition: opacity 300ms ease; }
 .slide_step.slide_step_visible { opacity: 1; }

@@ -176,6 +176,7 @@ The audience must always know where they are and where they are going, and must 
   - while the camera is high, the other slides fade in (via `--dim`), so the audience sees the whole talk, then dim again.
 
   To verify a move, log the root scale every 100 ms: it must trace a single smooth dip and return, with no plateau.
+- **At rest, only the current slide is visible.** Neighbours have opacity 0 and appear only while the camera flies (`--dim`), so nothing half-visible ever sits at the screen's edge.
 - Reveals are a plain 300 ms opacity fade; text never moves.
 - **What was tried and rejected, so do not reintroduce it:**
   - sequential exit, move and enter;

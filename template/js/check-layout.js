@@ -107,7 +107,7 @@
 
   /* The frame against the real screen, at the current window size. For every slide: the frame keeps a margin from
      the window's edges (2% of the width, 3% of the height), it ends above the bar, and no other slide is visible
-     (opacity 0.3 or more) inside the window. Results in window.__screen; rerun the check at each window size the
+     at all inside the window. Results in window.__screen; rerun the check at each window size the
      talk may be shown at (laptop, 1280x720 projector, 1920x1080). */
   function screenCheck() {
     if (typeof flides !== 'function') return;
@@ -131,11 +131,11 @@
         document.querySelectorAll('#flides .step').forEach(function (o) {
           if (o === s || /^overview/.test(o.id)) return;
           var q = o.getBoundingClientRect(), op = +getComputedStyle(o).opacity;
-          if (op >= 0.3 && q.right > 0 && q.left < W && q.bottom > 0 && q.top < H)
+          if (op > 0.02 && q.right > 0 && q.left < W && q.bottom > 0 && q.top < H)
             out.push({ slide: s.id, problem: 'neighbour visible on screen: ' + (o.id || 'step') + ' (opacity ' + op + ')', rect: '' });
         });
         next();
-      }, 60); }); });
+      }, 450); }); });   // after the 300 ms opacity transitions have finished
     }
     next();
   }

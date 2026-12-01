@@ -2,7 +2,7 @@
 <!--
     FLIDES STARTER (flides-deck skill). Replace the example slides; keep the structure:
       - every slide is a fixed 900 x 620 frame with positioned blocks (house.css);
-      - parts at data-x="0" data-y="0", slide coordinates printed by `python tools/spiral.py <slides per section>`;
+      - parts at data-x="0" data-y="0", slide coordinates printed by `python tools/spiral.py <slides per section> b<backups>` (run from the skill folder);
       - a section-name slide above each section, the overview last (also printed by the script);
       - nav.js drives the camera, the bar and the explorable overview; check-layout.js runs with ?check.
 -->
@@ -24,7 +24,7 @@
 <div id="flides" data-width="1540" data-height="1240" data-max-scale="4">   <!-- safe area: the slide takes at most 88% of the width and 75% of the height; the bar sits in the bottom margin -->
 
 <!-- title: logo top-left, text column, figure card on the right (SKILL 3e) -->
-<div id="title" class="step" data-duration="0" data-x="450" data-y="0">
+<div id="title" class="step" data-duration="0" data-x="1200" data-y="0">
     <!-- <img class="logo" src="img/logo.png" alt="" />  the institution's logo, from the user's assets -->
     <div class="txt">
         <div class="kicker">Contexte de la présentation</div>
@@ -36,12 +36,12 @@
 </div>
 
 <div class="part" data-x="0" data-y="0">
-    <div id="sec1" class="step section unclickable" data-fixed="1" data-x="160" data-y="515" data-scale="1.5">
+    <div id="sec1" class="step section unclickable" data-fixed="1" data-x="1062" data-y="496" data-scale="1.5">
         <div class="sec-num">I</div><div class="sec-name">Première partie</div>
     </div>
 
     <!-- a claim, then its support revealed one point per press -->
-    <div id="claim" class="step" data-x="160" data-y="975">
+    <div id="claim" class="step" data-x="1062" data-y="1106">
         <div class="txt wide">
             <div class="kicker"><span class="num">I</span>Première partie</div>
             <h2>Le titre énonce <em>l'idée</em> de la diapositive</h2>
@@ -51,11 +51,11 @@
             <div class="row2 slide_step"><span class="k">2</span><div class="f">Deuxième point, avec une formule \(y_i\,(w^\top x_i + b) \ge 1\).</div></div>
             <div class="row2 slide_step"><span class="k">3</span><div class="f">Troisième point.</div></div>
         </div>
-        <p class="punch slide_step"><b>À retenir :</b> une ligne de conclusion.</p>
+        <p class="punch slide_step">Une phrase de conclusion, dans les mots de l'orateur.</p>
     </div>
 
     <!-- a chain built one box per press -->
-    <div id="chain" class="step" data-x="-805" data-y="1026">
+    <div id="chain" class="step" data-x="175" data-y="1801">
         <div class="txt wide">
             <div class="kicker"><span class="num">I</span>Première partie</div>
             <h2>Une chaîne construite <em>pas à pas</em></h2>
@@ -69,10 +69,10 @@
 </div>
 
 <div class="part" data-x="0" data-y="0">
-    <div id="sec2" class="step section unclickable" data-fixed="1" data-x="-1582" data-y="-241" data-scale="1.5">
+    <div id="sec2" class="step section unclickable" data-fixed="1" data-x="-960" data-y="1203" data-scale="1.5">
         <div class="sec-num">II</div><div class="sec-name">Conclusion</div>
     </div>
-    <div id="keep" class="step" data-x="-1582" data-y="219">
+    <div id="keep" class="step" data-x="-960" data-y="1813">
         <div class="txt wide">
             <div class="kicker"><span class="num">II</span>Conclusion</div>
             <h2>Ce qu'il faut <em>retenir</em></h2>
@@ -84,12 +84,12 @@
 </div>
 
 <!-- backup: skipped by the arrows, reached by a link (jury questions) -->
-<div id="backup" class="step" data-fixed="1" data-duration="0" data-x="-566" data-y="2200">
+<div id="backup" class="step" data-fixed="1" data-duration="0" data-x="120" data-y="3583">
     <div class="txt wide"><h2>Diapositive de réserve</h2><p class="small">Pour une question prévisible. <a href="#/keep">Retour</a></p></div>
 </div>
 
 <!-- overview: last, at the position and scale printed by tools/spiral.py -->
-<div id="overview" class="step" data-duration="1600" data-x="-566" data-y="488" data-scale="3.98"></div>
+<div id="overview" class="step" data-duration="1600" data-x="120" data-y="906" data-scale="4.16"></div>
 
 </div>
 
