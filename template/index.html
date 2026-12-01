@@ -1,0 +1,106 @@
+<!doctype html>
+<!--
+    FLIDES STARTER (flides-deck skill). Replace the example slides; keep the structure:
+      - every slide is a fixed 900 x 620 frame with positioned blocks (house.css);
+      - parts at data-x="0" data-y="0", slide coordinates printed by `python tools/spiral.py <slides per section>`;
+      - a section-name slide above each section, the overview last (also printed by the script);
+      - nav.js drives the camera, the bar and the explorable overview; check-layout.js runs with ?check.
+-->
+<html lang="fr">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=1024" />
+    <title>Titre de la présentation</title>
+    <meta name="description" content="Une phrase sur la présentation" />
+    <meta name="author" content="Nom" />
+    <link href="css/fonts.css" rel="stylesheet" />   <!-- from the Flides starter kit (tools/new_deck.py) -->
+    <link href="css/style.css" rel="stylesheet" />
+    <link href="css/house.css" rel="stylesheet" />
+    <link href="css/motion.css" rel="stylesheet" />
+    <link href="css/components.css" rel="stylesheet" />
+</head>
+<body>
+
+<div id="flides" data-width="1540" data-height="1240" data-max-scale="4">   <!-- safe area: the slide takes at most 88% of the width and 75% of the height; the bar sits in the bottom margin -->
+
+<!-- title: logo top-left, text column, figure card on the right (SKILL 3e) -->
+<div id="title" class="step" data-duration="0" data-x="450" data-y="0">
+    <!-- <img class="logo" src="img/logo.png" alt="" />  the institution's logo, from the user's assets -->
+    <div class="txt">
+        <div class="kicker">Contexte de la présentation</div>
+        <h1>Titre qui <em>dit</em> le sujet</h1>
+        <p class="lead">Une phrase qui annonce ce que le public saura à la fin.</p>
+    </div>
+    <p class="who"><b>Nom Prénom</b><br />Institution, date</p>
+    <div class="fig"><!-- a figure that shows the subject itself: SVG, canvas or image --></div>
+</div>
+
+<div class="part" data-x="0" data-y="0">
+    <div id="sec1" class="step section unclickable" data-fixed="1" data-x="160" data-y="515" data-scale="1.5">
+        <div class="sec-num">I</div><div class="sec-name">Première partie</div>
+    </div>
+
+    <!-- a claim, then its support revealed one point per press -->
+    <div id="claim" class="step" data-x="160" data-y="975">
+        <div class="txt wide">
+            <div class="kicker"><span class="num">I</span>Première partie</div>
+            <h2>Le titre énonce <em>l'idée</em> de la diapositive</h2>
+        </div>
+        <div class="deriv">
+            <div class="row2 slide_step"><span class="k">1</span><div class="f">Premier point, une phrase.</div></div>
+            <div class="row2 slide_step"><span class="k">2</span><div class="f">Deuxième point, avec une formule \(y_i\,(w^\top x_i + b) \ge 1\).</div></div>
+            <div class="row2 slide_step"><span class="k">3</span><div class="f">Troisième point.</div></div>
+        </div>
+        <p class="punch slide_step"><b>À retenir :</b> une ligne de conclusion.</p>
+    </div>
+
+    <!-- a chain built one box per press -->
+    <div id="chain" class="step" data-x="-805" data-y="1026">
+        <div class="txt wide">
+            <div class="kicker"><span class="num">I</span>Première partie</div>
+            <h2>Une chaîne construite <em>pas à pas</em></h2>
+        </div>
+        <div class="flow" style="top: 240px; height: 120px">
+            <div class="fb"><b>Étape A</b>ce qu'elle fait</div>
+            <div class="slide_step"><div class="fa"></div><div class="fb"><b>Étape B</b>ce qu'elle fait</div></div>
+            <div class="slide_step"><div class="fa"></div><div class="fb key"><b>Étape C</b>le point clé</div></div>
+        </div>
+    </div>
+</div>
+
+<div class="part" data-x="0" data-y="0">
+    <div id="sec2" class="step section unclickable" data-fixed="1" data-x="-1582" data-y="-241" data-scale="1.5">
+        <div class="sec-num">II</div><div class="sec-name">Conclusion</div>
+    </div>
+    <div id="keep" class="step" data-x="-1582" data-y="219">
+        <div class="txt wide">
+            <div class="kicker"><span class="num">II</span>Conclusion</div>
+            <h2>Ce qu'il faut <em>retenir</em></h2>
+        </div>
+        <div class="habit slide_step" style="top: 190px"><b>1</b><p>Première leçon.</p></div>
+        <div class="habit slide_step" style="top: 290px"><b>2</b><p>Deuxième leçon.</p></div>
+        <div class="habit slide_step" style="top: 390px"><b>3</b><p>Troisième leçon.</p></div>
+    </div>
+</div>
+
+<!-- backup: skipped by the arrows, reached by a link (jury questions) -->
+<div id="backup" class="step" data-fixed="1" data-duration="0" data-x="-566" data-y="2200">
+    <div class="txt wide"><h2>Diapositive de réserve</h2><p class="small">Pour une question prévisible. <a href="#/keep">Retour</a></p></div>
+</div>
+
+<!-- overview: last, at the position and scale printed by tools/spiral.py -->
+<div id="overview" class="step" data-duration="1600" data-x="-566" data-y="488" data-scale="3.98"></div>
+
+</div>
+
+<div id="backup-links"><a href="#backup">Réserve</a></div>
+
+<script src="js/check-layout.js"></script>
+<script src="js/flides.js"></script>
+<script>flides().init();</script>
+<script src="js/nav.js"></script>
+<script src="js/fonttrial.js"></script>
+<script>MathJax = { tex: { inlineMath: [['\\(', '\\)']] }, svg: { fontCache: 'global' } };</script>
+<script id="MathJax-script" src="js/mathjax/tex-svg.js"></script>
+</body>
+</html>

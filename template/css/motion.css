@@ -1,0 +1,53 @@
+/* MOTION, BAR, CONTROLS: load after house.css, with js/nav.js. Needs --bg --card --line --text --muted --accent --hi --alt --sans --hand. */
+/* ---------- motion: one smooth camera (js/nav.js); neighbours faint, more visible when the camera is high ---------- */
+#flides, #flides > div { transition-timing-function: cubic-bezier(.65, 0, .35, 1) !important; }
+.step { opacity: var(--dim, .12); transition: opacity 300ms ease; }
+.step.active { opacity: 1; }
+.step.section { opacity: var(--dim, .12); }
+.step[data-fixed="1"]:not(.active):not(.section) { opacity: var(--dim, .12); }   /* backups dim like any neighbour */
+body.exploring .step[data-fixed="1"], .flides-on-overview .step[data-fixed="1"] { opacity: 1; }   /* section titles dim like any neighbour: nothing half-visible at the screen's edge */
+.slide_step { opacity: 0; transform: none !important; filter: none; transition: opacity 300ms ease; }
+.slide_step.slide_step_visible { opacity: 1; }
+body.exploring .step, .flides-on-overview .step { opacity: 1; }
+body.exploring .slide_step, .flides-on-overview .slide_step { opacity: 1; }
+body.exploring .step { cursor: pointer; }
+#overview { display: block; pointer-events: none; }
+
+/* ---------- the bar ---------- */
+#deck-bar { position: fixed; left: 40px; right: 40px; bottom: 0; z-index: 40; padding: 0 0 14px; pointer-events: none; font-family: var(--sans); }
+#deck-bar .bar-track { height: 2px; background: var(--line); margin-bottom: 10px; }
+#deck-bar .bar-fill { height: 2px; background: var(--hi); transform-origin: 0 50%; transform: scaleX(0); transition: transform 700ms cubic-bezier(.65, 0, .35, 1); }
+#deck-bar .bar-secs { display: flex; justify-content: space-between; align-items: center; }
+#deck-bar .pg { font: 600 13px/1 var(--sans); color: var(--text); font-variant-numeric: lining-nums tabular-nums; letter-spacing: .04em; }
+#deck-bar button { pointer-events: auto; background: none; border: 0; padding: 0; cursor: pointer; font: 500 11px/1 var(--sans);
+  letter-spacing: .1em; text-transform: uppercase; white-space: nowrap; color: var(--muted); transition: color 300ms; }
+#deck-bar button.on { color: var(--hi); }
+#deck-bar button:hover { color: var(--text); }
+#deck-bar button.ov { border: 1px solid var(--muted); border-radius: 14px; padding: 5px 10px; }
+#deck-bar button.ov.on { border-color: var(--hi); }
+.flides-slide-number { display: none; }
+
+/* ---------- controls shared by the interactive figures ---------- */
+.ctl-label { font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); margin: 12px 0 6px; }
+.ctl-label b { color: var(--accent); font-weight: 600; letter-spacing: 0; font-variant-numeric: tabular-nums; }
+.seg { display: flex; gap: 6px; }
+.seg button { font: 500 13px/1 var(--sans); color: var(--text); background: var(--card); border: 1px solid var(--line);
+  border-radius: 20px; padding: 7px 12px; cursor: pointer; white-space: nowrap; transition: background 200ms, color 200ms; }
+.seg button.on, .seg button:active { background: var(--accent); color: var(--bg); border-color: var(--accent); }
+input[type=range] { width: 100%; accent-color: var(--accent); margin: 0; font-family: var(--sans); }
+#deck-bar button .n { font-weight: 600; }
+#deck-bar button .t { margin-left: .6em; }
+#deck-bar button:not(.on) .t { display: none; }
+@media (min-width: 1500px) { #deck-bar button:not(.on) .t { display: inline; } }
+.hint { font-size: 13px; color: var(--muted); }
+
+
+/* backup links (shown on the overview): themed, never the default white pills */
+#backup-links a { font: 500 13px/1 var(--sans); color: var(--accent); background: var(--card); border: 1px solid var(--line);
+  border-radius: 16px; padding: 7px 12px; box-shadow: none; text-decoration: none; }
+#backup-links a:hover { background: var(--accent); color: var(--bg); }
+
+/* on the overview every slide reads as a card, so the map shows tiles even when their text is too small to read */
+body.exploring .step:not(.section):not(#overview), .flides-on-overview .step:not(.section):not(#overview) {
+  background: var(--card); border-radius: 22px; box-shadow: 0 0 0 3px var(--line); }
+body.exploring .step:not(.section):not(#overview):hover { box-shadow: 0 0 0 6px var(--accent); }
