@@ -1,0 +1,6 @@
+Ordres de grandeur, relus dans des pages secondaires (page officielle non retrouvée) :
+une chasse d'eau qui fuit perd environ 25 litres par heure, soit 220 m³ par an : https://www.grandpoitiers.fr/au-quotidien/eau-et-assainissement/paiement-et-demarches/fuites-et-degrevements/pdf ; https://eau.selectra.info/consommation/fuite-cuvette-wc
+Débit minimum nocturne : thèse Farah, université de Lille, 2016 : https://pepite-depot.univ-lille.fr/LIBRE/EDSPI/2016/50376-2016-Farah.pdf
+
+Hypothèses de l'exemple : une facture tous les 60 jours ; 1 immeuble, 30 nuits ; relevé à 3 h ; une personne de 1,70 m ; la soirée commence à 22 h.
+La courbe d'une journée (heures 0, 6, 12, 18, 24) est une forme typique, dessinée, pas une mesure.

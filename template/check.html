@@ -1,0 +1,40 @@
+<!doctype html>
+<!-- CHECK THE WHOLE DECK: open this file in a browser. It runs index.html?check at the usual screen sizes, then the short version,
+     and lists every problem in one table. window.__check = { ok, problems, info } for a script. -->
+<html lang="fr"><head><meta charset="utf-8" /><title>Vérification du deck</title>
+<style>
+  body { font: 16px/1.5 system-ui, sans-serif; margin: 32px 40px; color: #201B1B; background: #F6F0E6; }
+  h1 { font-size: 24px; margin: 0 0 8px; } #state { font-size: 20px; font-weight: 600; margin: 0 0 16px; } #state.ok { color: #1C5E40; } #state.bad { color: #A52834; }
+  table { border-collapse: collapse; width: 100%; } td, th { text-align: left; padding: 8px 12px 8px 0; border-bottom: 1px solid #D8CEBF; vertical-align: top; }
+  #ladder { margin-top: 32px; font-size: 20px; } #ladder li { margin: 8px 0; }
+  .frames { display: flex; flex-wrap: wrap; gap: 16px; margin-top: 32px; } .frames div { overflow: hidden; background: #fff; } iframe { border: 0; transform-origin: 0 0; }
+</style></head><body>
+<h1>Vérification du deck</h1><p id="state">En cours…</p><p id="info"></p><table id="out"></table><div id="ladder"></div><div class="frames" id="frames"></div>
+<script>
+  var SIZES = [[1920, 1080], [1366, 768], [1280, 720], [1024, 768]], LIMIT = 90000, runs = [], names = [], K = .16, closed = false;
+  function add(w, h, extra, name) {
+    var box = document.createElement('div'), f = document.createElement('iframe'), i = runs.length; box.style.cssText = 'width:' + w * K + 'px;height:' + h * K + 'px'; f.style.cssText = 'width:' + w + 'px;height:' + h + 'px;transform:scale(' + K + ')';
+    f.src = 'index.html?check' + extra; box.append(f); document.getElementById('frames').append(box); runs.push({ f: f, res: null }); names.push(name); return i;
+  }
+  SIZES.forEach(function (s) { add(s[0], s[1], '', s.join(' × ')); });
+  addEventListener('message', function (e) {
+    if (!e.data || !e.data.deckCheck || closed) return; var r = runs.filter(function (x) { return x.f.contentWindow === e.source; })[0]; if (!r) return; r.res = e.data;
+    if (r === runs[0] && r.res.info && r.res.info.short) add(1280, 720, '&short', 'version courte');
+    if (runs.every(function (x) { return x.res; })) done();
+  });
+  setTimeout(function () { if (!closed) done(); }, LIMIT);
+  function done() {
+    closed = true; var all = {}, list = [];
+    runs.forEach(function (r, i) {
+      if (!r.res) { list.push({ where: [names[i]], slide: '', problem: 'pas de réponse : ouvrir index.html?check et lire la console', element: '', text: '' }); return; }
+      ((r.res.layout || {}).problems || []).concat((r.res.screen || {}).problems || []).forEach(function (p) { var k = [p.slide, p.problem, p.element, p.text].join('|'); if (all[k]) all[k].where.push(names[i]); else list.push(all[k] = { where: [names[i]], slide: p.slide, problem: p.problem, element: p.element || p.rect || '', text: p.text || '' }); });
+    });
+    var info = (runs[0].res || {}).info || {}, st = document.getElementById('state'); st.className = list.length ? 'bad' : 'ok';
+    st.textContent = list.length ? list.length + ' problème(s)' : 'Aucun problème, à ' + names.join(', ');
+    document.getElementById('info').textContent = (info.slides || 0) + ' diapositives · ' + (info.words || 0) + ' mots par diapositive en moyenne (vise 20, dessins non comptés) · ' + (info.scenes || []).length + ' scène(s) dessinée(s)' + (info.minutes ? ' · notes : ' + info.minutes + ' min de parole' : ' · pas de notes');
+    var t = document.getElementById('out'); if (list.length) { var row = function (tag, cells) { var tr = document.createElement('tr'); cells.forEach(function (c) { var d = document.createElement(tag); d.textContent = c; tr.append(d); }); t.append(tr); }; row('th', ['Diapositive', 'Problème', 'Élément', 'Texte', 'Écrans']); list.forEach(function (p) { row('td', [p.slide, p.problem, p.element, p.text, p.where.length === runs.length ? 'tous' : p.where.join(', ')]); }); }
+    if ((info.advice || []).length) { var A = document.getElementById('ladder'), ah = document.createElement('h1'), ul = document.createElement('ul'); ah.textContent = 'Conseils (à suivre, ou à écarter pour une raison)'; info.advice.forEach(function (a) { var li = document.createElement('li'); li.textContent = a.slide + ' : ' + a.advice + (a.text ? ' (' + a.text + ')' : ''); ul.append(li); }); A.append(ah, ul); }
+    if ((info.ladder || []).length) { var L = document.getElementById('ladder'), h = document.createElement('h1'), o = document.createElement('ol'); h.textContent = 'Ce que la salle accepte, diapositive après diapositive : relire à voix haute, chaque « donc » doit tenir'; info.ladder.forEach(function (y) { var li = document.createElement('li'); li.textContent = y; o.append(li); }); L.append(h, o); }
+    window.__check = { ok: !list.length, problems: list, info: info };
+  }
+</script></body></html>

@@ -1,0 +1,100 @@
+<!doctype html>
+<!--
+    PITCH STARTER (flides-deck skill): six slides, under three minutes, built with reference/persuasion.md. Replace the subject, the words and the drawings; keep the construction.
+      - data-goal="persuade": check.html also reads the argument; data-job = what the slide does, data-yes = what the room agrees to after it (neither is ever shown);
+      - one analogy for the whole talk, data-analogy on its canvas; the slide after it says the same thing exactly;
+      - words arrive in one frame, only drawings move; sources and assumptions are in the annexes (key A), not on the slides;
+      - the last slide is the request: it stays on screen while they talk.
+-->
+<html lang="fr">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>3 h du matin</title>
+    <meta name="description" content="Exemple de pitch : repérer une fuite d'eau dans un immeuble en lisant le compteur la nuit" />
+    <meta name="author" content="Nom" />
+    <link href="css/fonts.css" rel="stylesheet" />
+    <link href="css/style.css" rel="stylesheet" />
+    <link href="css/house.css" rel="stylesheet" />
+    <link href="css/motion.css" rel="stylesheet" />
+    <link href="css/components.css" rel="stylesheet" />
+    <link href="css/scene.css" rel="stylesheet" />
+    <link href="css/bold.css" rel="stylesheet" />
+    <link href="css/deck.css" rel="stylesheet" />
+</head>
+<body>
+<div id="flides" data-goal="persuade" data-motion="cut" data-width="2400" data-height="1350" data-transition-duration="0" data-max-scale="8">
+
+<div id="nuit" class="step core" data-tone="dark" data-x="0" data-y="0" data-job="hook" data-yes="à 3 h du matin tout le monde dort, donc le compteur devrait s'arrêter ; ici il tourne">
+    <canvas class="scene bleed" data-scene="nuit" data-analogy data-overlap-ok></canvas>
+    <div class="txt wide" data-overlap-ok><h2>La nuit, qui boit votre eau ?</h2></div>
+    <aside class="notes">Il est vingt-deux heures dans votre immeuble. On cuisine, on se douche. En bas, le compteur d'eau. [clic] Les lumières s'éteignent, une par une. Trois heures du matin : plus personne n'ouvre un robinet. À votre avis, que fait le compteur ? [clic] Il tourne encore. <span class="ask">La petite roue dentée existe sur la plupart des compteurs : on l'appelle le témoin de fuite. Limite de l'image : un arrosage ou un adoucisseur peut aussi tourner la nuit, il faut les couper pour le test.</span></aside>
+</div>
+
+<div id="taille" class="step core" data-x="2000" data-y="0" data-job="stake" data-yes="une seule fuite banale suffit à perdre 36 000 litres avant la facture">
+    <div class="txt wide"><h2>Une seule chasse d'eau qui fuit</h2></div>
+    <canvas class="scene" data-scene="cube"></canvas>
+    <aside class="notes">Une chasse d'eau qui fuit, c'est vingt-cinq litres par heure. Un seau. Personne ne s'en inquiète. [clic] En un jour, six cents litres. [clic] La facture arrive au bout de deux mois. À ce moment-là, trente-six mille litres sont partis. Le cube est à l'échelle, à côté de quelqu'un d'un mètre soixante-dix. <span class="ask">Le calcul : 25 × 24 × 60. Deux mois entre deux factures est une hypothèse, à remplacer par votre rythme de facturation.</span></aside>
+</div>
+
+<div id="courbe" class="step core" data-x="4000" data-y="0" data-job="how" data-yes="la nuit, la fuite est la seule chose qui reste : il suffit de lire à 3 h">
+    <div class="txt wide"><h2>La nuit, elle reste seule</h2></div>
+    <canvas class="scene" data-scene="courbe"></canvas>
+    <aside class="notes">Voici l'eau d'un immeuble pendant une journée. Le matin, le midi, le soir. Entre les deux, presque rien. [clic] Ajoutons la fuite. Le jour, elle se perd dans le reste. À trois heures, il n'y a plus qu'elle. Les distributeurs d'eau surveillent leurs réseaux ainsi : ils regardent le débit de nuit. Nous faisons la même chose pour un seul immeuble. <span class="ask">Pour un ingénieur : c'est la méthode du débit minimum nocturne. La courbe du jour est une forme typique, pas une mesure.</span></aside>
+</div>
+
+<div id="traces" class="step core" data-x="6000" data-y="0" data-job="objection" data-yes="quelqu'un qui se lève ne ressemble pas à une fuite">
+    <div class="txt wide"><h2>Et si quelqu'un se lève ?</h2></div>
+    <canvas class="scene" data-scene="traces"></canvas>
+    <aside class="notes">Vous vous dites : et si quelqu'un se lève la nuit ? Alors le compteur tourne quelques minutes, puis il s'arrête. [clic] Une fuite, elle, ne s'arrête jamais. On ne cherche donc pas une consommation. On cherche une nuit sans aucun zéro. <span class="ask">Dans un grand immeuble, les zéros sont plus rares : on compare alors le minimum de plusieurs nuits, ou on lit un compteur par cage d'escalier.</span></aside>
+</div>
+
+<div id="avant" class="step core" data-x="8000" data-y="0" data-job="difference" data-yes="lire la nuit prévient le lendemain, la facture prévient soixante jours trop tard">
+    <div class="txt wide"><h2>Demain matin, pas dans deux mois</h2></div>
+    <div class="versus">
+        <div class="v" style="--v: 100"><p>La facture vous prévient après</p><div><i></i><em>60 jours</em></div></div>
+        <div class="v hot slide_step" style="--v: 1.667"><p>Le compteur, lu la nuit, après</p><div><i></i><em class="c-ac">1 jour</em></div></div>
+    </div>
+    <aside class="notes">Aujourd'hui, c'est la facture qui vous prévient. Soixante jours, trente-six mille litres. [clic] En lisant le compteur la nuit, vous le savez le lendemain. Un jour, six cents litres. La facture fait bien son travail : elle compte. Elle n'est pas faite pour prévenir. <span class="ask">Les deux barres sont à la même échelle.</span></aside>
+</div>
+
+<div id="demande" class="step core" data-tone="dark" data-x="10000" data-y="0" data-job="ask" data-yes="trente nuits sur un seul immeuble suffisent pour trancher">
+    <canvas class="scene bleed" data-scene="choix" data-overlap-ok></canvas>
+    <div class="txt wide" data-overlap-ok><h2>Essayons sur un seul</h2></div>
+    <div class="asks low" data-overlap-ok>
+        <div><b>1</b><span>immeuble</span></div>
+        <div><b>30</b><span>nuits</span></div>
+        <div class="hot"><b>1</b><span>chiffre, à 3 h</span></div>
+    </div>
+    <aside class="notes">Je vous demande un immeuble, trente nuits, et un seul chiffre à regarder : les litres à trois heures du matin. Si le compteur s'arrête chaque nuit, vous n'avez pas de fuite, et on en reste là. S'il tourne, vous le saurez dès le lendemain. [clic] Lequel choisissez-vous ? <span class="ask">Prix de la pose et du matériel : à compléter avant de présenter, TODO.</span></aside>
+</div>
+
+<!-- annexes: A opens them, A again comes back -->
+<div id="annexes" class="step" data-fixed="1" data-duration="0" data-x="0" data-y="1600">
+    <div class="txt wide"><h2>Sources et hypothèses</h2></div>
+    <div class="srcs">
+        <p><b>25 litres par heure</b><span>ordre de grandeur courant pour une chasse d'eau qui fuit : 220 m³ par an (Grand Poitiers, Selectra)</span></p>
+        <p><b>600 et 36 000 litres</b><span>calculés : 25 × 24, puis × 60 jours</span></p>
+        <p><b>Deux mois</b><span>hypothèse : une facture tous les deux mois</span></p>
+        <p><b>La courbe d'une journée</b><span>forme typique dessinée pour l'exemple, pas une mesure</span></p>
+        <p><b>Lire le débit la nuit</b><span>méthode du débit minimum nocturne, utilisée sur les réseaux d'eau (thèse Farah, Lille, 2016)</span></p>
+    </div>
+</div>
+
+</div>
+<div id="backup-links"></div>
+
+<script src="js/versions.js"></script>
+<script src="js/scene-kit.js"></script>
+<script src="js/scene.js"></script>
+<script src="js/scenes.js"></script>
+<script src="js/check-layout.js"></script>
+<script src="js/flides.js"></script>
+<script>if (window.Scenes) Scenes.start(); if (!Deck.PRINT) flides().init();</script>
+<script src="js/nav.js"></script>
+<script src="js/presenter.js"></script>
+<script src="js/edit.js"></script>             <!-- E: change texts, fonts, colours, notes in the page, then save -->
+<script src="js/screen.js"></script>
+<script>if (Deck.PRINT) Deck.print();</script>
+</body>
+</html>

@@ -1,0 +1,16 @@
+/* SCENES AND PRINT: load last (after components.css, before deck.css). */
+/* a drawn scene (js/scene.js): the picture fills the slide under its title */
+.scene { position: absolute; left: 48px; top: 164px; width: 804px; border-radius: 14px; display: block; }
+.led { position: absolute; left: 48px; top: 164px; width: 804px; display: block; background: var(--bg); transition: opacity 120ms linear; }   /* the same frame as .scene: a Manim clip goes on from the drawing (js/clips.js) */
+.scene.full, .led.full { left: 0; top: 0; width: 900px; height: 620px; border-radius: 0; }   /* size: [1920, 1323] */
+.slide_step.beat { position: absolute; width: 0; height: 0; overflow: hidden; }
+aside.notes { display: none; }
+
+/* one page per slide: index.html?print, then print to PDF (background graphics on) */
+@page { size: 900px 620px; margin: 0; }
+.printing, .printing body { overflow: visible; height: auto; background: var(--bg); }
+.printing #flides, .printing .part { display: block; position: static; transform: none; width: 900px; margin: 0; }
+.printing .step { position: relative !important; display: block; opacity: 1 !important; transform: none !important; margin: 0; overflow: hidden; background: var(--bg); break-after: page; break-inside: avoid; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+.printing .step.section, .printing #overview, .printing #backup-links, .printing #deck-bar, .printing .seg, .printing input[type=range], .printing .hint { display: none !important; }
+.printing .slide_step { opacity: 1 !important; transition: none; }
+@media screen { .printing .step { margin: 0 0 24px; } .printing #flides { margin: 24px auto; } }

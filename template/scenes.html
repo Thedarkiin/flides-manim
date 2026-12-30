@@ -1,0 +1,30 @@
+<!doctype html>
+<!-- CONTACT SHEET of the deck's scenes: for each scene, each beat at its start, middle and end, exactly as the slide shows it.
+     Open it while drawing: scenes.html (all), scenes.html?s=name (one), scenes.html?ideas and ?people (examples to copy). Read every picture before showing the slide. -->
+<html lang="fr"><head><meta charset="utf-8" /><title>Scènes</title>
+<link rel="stylesheet" href="css/house.css" /><link rel="stylesheet" href="css/bold.css" />
+<link href="css/deck.css" rel="stylesheet" />
+<style>
+  html, body { overflow: auto; height: auto; } body { margin: 24px 40px; }
+  h2 { font: 600 24px/1.2 var(--sans); margin: 32px 0 8px; } .row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-bottom: 16px; }
+  figure { margin: 0; } canvas { display: block; width: 100%; border-radius: 8px; } figcaption { font: 500 14px/1.6 var(--sans); }
+  pre { font: 16px/1.5 var(--sans); white-space: pre-wrap; }
+</style></head><body>
+<script src="js/scene-kit.js"></script><script src="js/scene.js"></script><script>document.write('<script src="js/scenes' + (/[?&]people\b/.test(location.search) ? '.people' : /[?&]ideas\b/.test(location.search) ? '.ideas' : '') + '.js"><\/script>');</script>
+<script>
+  Scenes.start().then(function () {
+    var one = new URLSearchParams(location.search).get('s'), images = [];
+    Object.keys(Scenes.all).filter(function (n) { return !one || n === one; }).forEach(function (n) {
+      var h = document.createElement('h2'); h.textContent = n; document.body.append(h);
+      for (var b = 0; b < Scenes.beats(n); b++) {
+        var row = document.createElement('div'), end = Scenes.beatEnd(n, b); row.className = 'row'; document.body.append(row);
+        [[0, 0], [end / 2, end / 2], [Infinity, end]].forEach(function (q) {
+          var f = document.createElement('figure'), c = document.createElement('figcaption'), ages = Array.from({ length: Scenes.beats(n) }, function (_, i) { return i < b ? Infinity : i === b ? q[0] : -1; });
+          try { f.append(Scenes.still(n, ages, q[1], 1280)); } catch (e) { c.style.color = 'var(--hi)'; f.append(e.message); }
+          c.textContent = 'temps ' + b + ' · ' + q[1].toFixed(2) + ' s'; f.append(c); row.append(f);
+        });
+      }
+    });
+    window.__sheet = true;
+  });
+</script></body></html>

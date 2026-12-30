@@ -1,0 +1,169 @@
+<!doctype html>
+<!--
+    FLIDES STARTER (flides-deck skill): a short pitch that shows every piece at work. Replace its subject, its words and its drawings; keep the structure.
+      - one idea per slide: a short title, ONE visual, at most one or two lines; the rest is said, in <aside class="notes">, where [clic] = one key press;
+      - drawings: js/scenes.js (look at them in scenes.html); live figure: js/figures.js; maths clip: art/seuil.py; more examples: scenes.html?ideas and ?people;
+      - parts at data-x="0" data-y="0", coordinates printed by `python tools/spiral.py <slides per section> b<backups>` (run from the skill folder), the overview last;
+      - class="step core" marks the slides of the short version (?short); ?print gives one page per slide; S opens the notes, O the overview;
+      - data-motion="cut": one slide replaces the next in one frame; remove it for the camera that flies over the canvas (?camera to try it).
+    Open check.html before showing the deck.
+-->
+<html lang="fr">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=1024" />
+    <title>Quand arrêter la machine ?</title>
+    <meta name="description" content="Démonstration : maintenance prédictive expliquée en dix diapositives" />
+    <meta name="author" content="Nom" />
+    <link href="css/fonts.css" rel="stylesheet" />   <!-- from the Flides starter kit (tools/new_deck.py) -->
+    <link href="css/style.css" rel="stylesheet" />
+    <link href="css/house.css" rel="stylesheet" />
+    <link href="css/motion.css" rel="stylesheet" />
+    <link href="css/components.css" rel="stylesheet" />
+    <link href="css/scene.css" rel="stylesheet" />
+    <link href="css/kraft.css" rel="stylesheet" />
+    <link href="css/deck.css" rel="stylesheet" />   <!-- this deck's own rules and colours: the only stylesheet to edit -->
+</head>
+<body>
+
+<div id="flides" data-motion="cut" data-width="1400" data-height="1120" data-max-scale="4">   <!-- safe area: the bar sits in the bottom margin -->
+
+<div id="title" class="step cover" data-duration="0" data-x="1050" data-y="0">
+    <div class="in">
+        <p class="kicker">Comité de pilotage, exemple de démonstration</p>
+        <h1>Quand arrêter la machine ?</h1>
+        <p class="by">Nom Prénom</p>
+        <div class="numbers">
+            <div><b>1</b>réglage à choisir</div>
+            <div class="hot"><b>7 fois</b>moins cher par contrôle</div>
+            <div><b>3 mois</b>pour le vérifier</div>
+        </div>
+    </div>
+    <aside class="notes">Bonjour. Une machine qui casse coûte cher, une machine arrêtée pour rien aussi. Je vais montrer qu'un seul réglage arbitre entre les deux, et ce que je vous demande pour le vérifier.</aside>
+</div>
+
+<div class="part" data-x="0" data-y="0">
+    <div id="sec1" class="step section unclickable" data-fixed="1" data-x="414" data-y="587" data-scale="1.5">
+        <div class="sec-num">I</div><div class="sec-name">Le problème</div>
+    </div>
+    <div id="bearing" class="step core" data-x="414" data-y="1197">
+        <div class="txt wide"><h2>Une machine prévient avant de casser</h2></div>
+        <canvas class="scene" data-scene="bearing"></canvas>
+        <aside class="notes">Voici un roulement, la pièce qui porte l'arbre. À droite, ce qu'un capteur ressent. [clic] Un défaut naît sur l'anneau : à chaque bille qui passe dessus, un choc. [clic] Le défaut grandit, les chocs aussi. Toute la question est là : à partir de quelle hauteur s'arrêter ? <span class="ask">Pour un ingénieur : les chocs reviennent au rythme de passage des billes, qui dépend de la géométrie et de la vitesse.</span></aside>
+    </div>
+    <div id="errors" class="step core" data-x="-703" data-y="1229">
+        <div class="txt wide"><h2>Deux façons de se tromper</h2></div>
+        <div class="cards">
+            <div class="c"><b>S'arrêter trop tôt</b><span>la machine était saine</span><strong>2 000 DH</strong></div>
+            <div class="c hot slide_step"><b>S'arrêter trop tard</b><span>elle casse en production</span><strong>40 000 DH</strong></div>
+        </div>
+        <p class="src">Montants d'exemple, à remplacer par ceux de l'atelier</p>
+        <aside class="notes">Si on s'arrête trop tôt, on paie une intervention inutile. [clic] Si on s'arrête trop tard, on paie la casse, vingt fois plus cher. <span class="ask">Ces deux montants sont des exemples ; ce sont les premiers chiffres à relever sur le terrain.</span></aside>
+    </div>
+</div>
+
+<div class="part" data-x="0" data-y="0">
+    <div id="sec2" class="step section unclickable" data-fixed="1" data-x="-1578" data-y="-468" data-scale="1.5">
+        <div class="sec-num">II</div><div class="sec-name">L'idée</div>
+    </div>
+    <div id="detector" class="step core" data-x="-1578" data-y="142">
+        <div class="txt wide"><h2>C'est comme un détecteur de fumée</h2></div>
+        <canvas class="scene" data-scene="detector"></canvas>
+        <aside class="notes">Prenez un détecteur de fumée. Trop sensible, il sonne pour du pain grillé. [clic] Pas assez sensible, il se tait pendant un vrai feu. [clic] Bien réglé, il distingue les deux. Notre capteur de vibration a exactement ce bouton. <span class="ask">La limite de l'image : en vrai, les deux cas se ressemblent parfois, et aucun réglage n'est parfait. C'est la diapositive suivante.</span></aside>
+    </div>
+    <div id="threshold" class="step core" data-x="-1402" data-y="-972">
+        <div class="txt wide"><h2>Le bouton s'appelle un seuil</h2></div>
+        <video class="led" data-src="media/seuil.mp4" data-beat="0" data-stops="2.65,3.65,5.25" style="aspect-ratio: 1920 / 900" muted playsinline preload="auto"></video>
+        <aside class="notes">Chaque machine donne une mesure de vibration. En bleu les saines, en orange les usées : les deux se chevauchent. [clic] Le seuil coupe l'axe en deux. Ce qui dépasse du mauvais côté, ce sont les erreurs. [clic] Plus haut, on rate presque une panne sur trois. [clic] Plus bas, on arrête presque une machine saine sur trois. On ne peut pas annuler les deux. <span class="ask">Pour un expert : deux lois normales, moyennes 3 et 6 mm/s, écart-type 1. Les pourcentages sont calculés.</span></aside>
+    </div>
+    <div id="cost" class="step core" data-x="-563" data-y="-1731">
+        <div class="txt wide"><h2>Le bon seuil dépend du coût</h2></div>
+        <div class="live" id="live-cost"></div>
+        <aside class="notes">La courbe donne le coût moyen d'un contrôle pour chaque seuil possible ; le point est le moins cher. Je déplace le curseur : si la panne coûte plus cher, le seuil descend, on s'arrête plus tôt. Le réglage n'est donc pas une affaire de goût, il se calcule.</aside>
+    </div>
+</div>
+
+<div class="part" data-x="0" data-y="0">
+    <div id="sec3" class="step section unclickable" data-fixed="1" data-x="853" data-y="-2368" data-scale="1.5">
+        <div class="sec-num">III</div><div class="sec-name">La décision</div>
+    </div>
+    <div id="chain" class="step" data-x="853" data-y="-1758">
+        <div class="txt wide"><h2>Un seul réglage dans la chaîne</h2></div>
+        <div class="flow" style="top: 232px; height: 136px">
+            <div class="fb"><b>Capteur</b>vibration</div>
+            <div class="slide_step"><div class="fa"></div><div class="fb"><b>Mesure</b>en mm/s</div></div>
+            <div class="slide_step"><div class="fa"></div><div class="fb key"><b>Seuil</b>on décide ici</div></div>
+            <div class="slide_step"><div class="fa"></div><div class="fb"><b>Alerte</b>au technicien</div></div>
+        </div>
+        <aside class="notes">Un capteur sur la machine. [clic] Une mesure à chaque contrôle. [clic] Le seuil : la seule décision à prendre, et elle est à nous. [clic] Une alerte, et c'est toujours un technicien qui arrête la machine.</aside>
+    </div>
+    <div id="result" class="step core" data-x="1754" data-y="-1069">
+        <div class="txt wide"><h2>Sept fois moins cher</h2></div>
+        <div class="bars">
+            <div class="b" style="--v: 100%"><span>ne jamais arrêter</span><div><i></i><em>2 000 DH</em></div></div>
+            <div class="b" style="--v: 95%"><span>arrêter à chaque fois</span><div><i></i><em>1 900 DH</em></div></div>
+            <div class="b hot" style="--v: 13%"><span>avec le bon seuil</span><div><i></i><em>260 DH</em></div></div>
+        </div>
+        <p class="src">Coût moyen par contrôle. Exemple calculé, pas une mesure : <a href="#/model">hypothèses</a></p>
+        <aside class="notes">Ne rien faire coûte deux mille dirhams par contrôle en moyenne. Tout arrêter à chaque fois, presque autant. Avec le bon seuil, deux cent soixante. C'est un calcul sur des chiffres d'exemple, pas encore une preuve. <span class="ask">Si on demande les hypothèses : elles sont en réserve, avec la formule du seuil.</span></aside>
+    </div>
+    <div id="ask" class="step core" data-x="2150" data-y="-3">
+        <div class="txt wide"><h2>Ce que je vous demande</h2></div>
+        <div class="numbers large">
+            <div><b>1</b>machine</div>
+            <div><b>3</b>mois</div>
+            <div class="hot"><b>1</b>chiffre à suivre</div>
+        </div>
+        <aside class="notes">Une machine, trois mois, un seul chiffre à suivre, le coût par contrôle. S’il ne baisse pas, on arrête l'essai.</aside>
+    </div>
+    <div id="merci" class="step core cover" data-x="1942" data-y="1119" data-no-title>
+        <p class="big">Merci</p>
+        <p class="small">Vos questions ?</p>
+        <aside class="notes">Merci. Je prends vos questions ; les hypothèses et la formule sont en réserve.</aside>
+    </div>
+</div>
+
+<!-- backups: skipped by the arrows, reached by a link -->
+    <div id="model" class="step" data-fixed="1" data-duration="0" data-x="-524" data-y="3955">
+        <div class="txt wide"><h2>Hypothèses du calcul</h2></div>
+        <table class="plain">
+            <tr><th>Donnée</th><th>Valeur d'exemple</th></tr>
+            <tr><td>machines usées au contrôle</td><td>5 %</td></tr>
+            <tr><td>vibration d'une machine saine</td><td>3 mm/s, écart-type 1</td></tr>
+            <tr><td>vibration d'une machine usée</td><td>6 mm/s, écart-type 1</td></tr>
+            <tr><td>arrêt inutile</td><td>2 000 DH</td></tr>
+            <tr><td>panne</td><td>40 000 DH</td></tr>
+        </table>
+        <p class="src"><a href="#/formula">La formule du seuil</a> · <a href="#/result">Retour</a></p>
+    </div>
+    <div id="formula" class="step" data-fixed="1" data-duration="0" data-x="1096" data-y="3955">
+        <div class="txt wide"><h2>Le seuil le moins cher</h2></div>
+        <div style="position: absolute; left: 48px; top: 208px; width: 804px; font-size: 26px; text-align: center">\[ s^{*} = \frac{\mu_0+\mu_1}{2} + \frac{\sigma^2}{\mu_1-\mu_0}\,\ln\frac{(1-p)\,c_{\text{arrêt}}}{p\,c_{\text{panne}}} \]</div>
+        <p class="line" style="bottom: 160px">Avec les valeurs d'exemple : <b>4,5 mm/s</b></p>
+        <p class="src"><a href="#/model">Hypothèses</a> · <a href="#/result">Retour</a></p>
+    </div>
+
+<div id="overview" class="step" data-duration="1600" data-x="286" data-y="-474" data-scale="6.88"></div>
+
+</div>
+
+<div id="backup-links"><a href="#model">Hypothèses</a><a href="#formula">Formule</a></div>
+
+<script src="js/versions.js"></script>        <!-- ?short, ?print, speaker notes: before everything else -->
+<script src="js/scene-kit.js"></script>       <!-- the scene files can go if the deck has no drawn scene (with css/scene.css's .scene) -->
+<script src="js/scene.js"></script>
+<script src="js/scenes.js"></script>
+<script src="js/figures.js"></script>
+<script src="js/clips.js"></script>           <!-- Manim clips that wait for the presenter -->
+<script src="js/check-layout.js"></script>
+<script src="js/flides.js"></script>
+<script>if (window.Scenes) Scenes.start(); if (window.Clips) Clips.start(); if (!Deck.PRINT) flides().init();</script>
+<script src="js/nav.js"></script>
+<script src="js/presenter.js"></script>
+<script src="js/edit.js"></script>             <!-- E: change texts, fonts, colours, notes in the page, then save -->
+<script src="js/fonttrial.js"></script>
+<script>MathJax = { tex: { inlineMath: [['\\(', '\\)']] }, svg: { fontCache: 'global' } };</script>
+<script id="MathJax-script" src="js/mathjax/tex-svg.js"></script>
+<script>if (Deck.PRINT) Deck.print();</script>
+</body>
+</html>

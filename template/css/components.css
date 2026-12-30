@@ -15,21 +15,21 @@
 .deriv .row2 { display: flex; gap: 18px; align-items: baseline; margin-bottom: 16px; }
 .deriv .k { flex: 0 0 34px; height: 34px; border-radius: 50%; background: var(--accent); color: var(--bg); font: 600 16px/34px var(--sans);
   text-align: center; font-variant-numeric: lining-nums tabular-nums; }
-.deriv .f { font-size: 20px; line-height: 1.5; }
+.deriv .f { font-size: 22px; line-height: 1.5; }
 .deriv .f .m { display: inline-block; background: var(--card); border: 1px solid var(--line); border-radius: 8px; padding: 2px 10px; margin: 0 2px; }
 
 /* three columns */
 .k3 { position: absolute; top: 200px; width: 252px; height: 236px; box-sizing: border-box; padding: 18px 20px; background: var(--card);
   border: 1px solid var(--line); border-top: 3px solid var(--accent); border-radius: 0 0 12px 12px; }
 .k3 .nh { font-family: var(--hand); font-size: 34px; line-height: 1; margin-bottom: 10px; color: var(--accent); }
-.k3 .f { font-size: 16px; margin-bottom: 10px; }
-.k3 .small { font-size: 15px; color: var(--muted); margin: 0; }
+.k3 .f { font-size: 20px; line-height: 1.4; margin-bottom: 10px; }
+.k3 .small { font-size: 16px; color: var(--muted); margin: 0; }
 .k3.a { left: 48px; } .k3.b { left: 324px; border-top-color: var(--alt); } .k3.c { left: 600px; border-top-color: var(--hi); }
 .k3.b .nh { color: var(--alt); } .k3.c .nh { color: var(--hi); }
 
 /* cases table: the case, then what it means (.kkt kept as an alias) */
 .cases, .kkt { position: absolute; left: 48px; top: 196px; width: 804px; border-collapse: separate; border-spacing: 0 10px; }
-.cases td, .kkt td { background: var(--card); padding: 14px 18px; font-size: 18px; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+.cases td, .kkt td { background: var(--card); padding: 14px 18px; font-size: 20px; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
 .cases td:first-child, .kkt td:first-child { border-left: 1px solid var(--line); border-radius: 10px 0 0 10px; font-weight: 600; color: var(--accent); width: 170px; white-space: nowrap; }
 .cases td:last-child, .kkt td:last-child { border-right: 1px solid var(--line); border-radius: 0 10px 10px 0; color: var(--muted); }
 
@@ -43,8 +43,8 @@
    put each box (and the arrow before it) in its own .slide_step to build the chain one press at a time */
 .flow { position: absolute; left: 48px; width: 804px; display: flex; align-items: stretch; gap: 0; }
 .flow .fb { flex: 1 1 0; box-sizing: border-box; padding: 14px 14px; background: var(--card); border: 1px solid var(--line);
-  border-radius: 12px; font-size: 16px; line-height: 1.4; text-align: center; }
-.flow .fb b { display: block; font-size: 17px; color: var(--accent); margin-bottom: 4px; }
+  border-radius: 12px; font-size: 18px; line-height: 1.4; text-align: center; }
+.flow .fb b { display: block; font-size: 20px; color: var(--accent); margin-bottom: 4px; }
 .flow .fb.key { border-color: var(--accent); border-width: 2px; }
 .flow .fa { flex: 0 0 34px; position: relative; }
 .flow .fa::after { content: ""; position: absolute; left: 8px; right: 8px; top: 50%; height: 2px; background: var(--muted); }
@@ -54,9 +54,25 @@
 /* ---------- title: logo top-left, text column, figure card ---------- */
 #title .logo { position: absolute; left: 48px; top: 40px; height: 64px; }
 #title .txt { top: 150px; width: 404px; }
-#title .lead { font-size: 19px; width: 390px; }
-#title .who { position: absolute; left: 48px; bottom: 64px; font-size: 15px; color: var(--muted); line-height: 1.5; }
+#title .lead { font-size: 22px; width: 390px; }
+#title .who { position: absolute; left: 48px; bottom: 56px; font-size: 18px; color: var(--muted); line-height: 1.5; }
 #title .who b { color: var(--text); }
 #title .fig { position: absolute; left: 492px; top: 60px; width: 360px; height: 500px; box-sizing: border-box; overflow: hidden;
   background: var(--card); border: 1px solid var(--line); border-radius: 18px; box-shadow: 0 10px 30px rgba(0, 0, 0, .06); }
 #title .fig img, #title .fig canvas { display: block; width: 100%; height: 100%; }
+
+/* ---------- a concept made simple: a picture on the left, four rungs on the right (SKILL.md, section 2) ----------
+   <canvas class="scene half" ...>  <div class="rungs"> <div class="rung slide_step" data-beat="1"><b>La situation</b>…</div> … </div>
+   In order: the situation, the idea in plain words, the exact term (.term), where the picture stops being true (.limit). */
+.scene.half { width: 384px; top: 164px; }                       /* size: [1920, 2000] in js/scenes.js -> 384 x 400 */
+.rungs { position: absolute; left: 464px; top: 164px; width: 388px; height: 400px; display: flex; flex-direction: column; justify-content: space-between; }
+.rung { font-size: 20px; line-height: 1.35; padding-left: 16px; border-left: 3px solid var(--line); }
+.rung b { display: block; font-size: 16px; color: var(--muted); margin-bottom: 2px; }
+.rung.term { border-color: var(--accent); } .rung.term b { color: var(--accent); }
+.rung.limit { border-color: var(--hi); }
+
+/* what each thing of the picture stands for: <table class="maps"><tr><th>Dans l'image</th><th>Dans la méthode</th></tr> … */
+.maps { position: absolute; left: 48px; top: 176px; width: 804px; border-collapse: collapse; }
+.maps th { font-size: 16px; font-weight: 600; text-align: left; color: var(--muted); padding: 0 16px 8px 0; }
+.maps td { width: 50%; font-size: 22px; padding: 12px 16px 12px 0; border-top: 1px solid var(--line); vertical-align: top; }
+.maps td:last-child { color: var(--accent); font-weight: 500; }

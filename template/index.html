@@ -1,106 +1,72 @@
 <!doctype html>
 <!--
-    FLIDES STARTER (flides-deck skill). Replace the example slides; keep the structure:
-      - every slide is a fixed 900 x 620 frame with positioned blocks (house.css);
-      - parts at data-x="0" data-y="0", slide coordinates printed by `python tools/spiral.py <slides per section> b<backups>` (run from the skill folder);
-      - a section-name slide above each section, the overview last (also printed by the script);
-      - nav.js drives the camera, the bar and the explorable overview; check-layout.js runs with ?check.
+    EMPTY DECK (flides-deck skill). It holds the machinery and no subject: nothing here is a model of what to say, how many slides, or in what order.
+      - facts/case.md first (SKILL.md, section 1): the slides, the drawings, the colours and the length follow from it;
+      - one idea per slide: a title that states it, ONE visual, at most one or two lines; what is said goes in <aside class="notes">, [clic] = one key press;
+      - data-starter marks what has not been replaced yet: check.html reports it until it is gone;
+      - class="step core" marks the slides of the short version (?short); ?print gives one page per slide; S notes, A annexes, O overview, F full screen;
+      - if the room must decide or judge: data-goal="persuade" or "defend" on #flides, data-job and data-yes on the slides (SKILL.md, section 3).
+    Open check.html before showing the deck.
 -->
 <html lang="fr">
 <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=1024" />
-    <title>Titre de la présentation</title>
-    <meta name="description" content="Une phrase sur la présentation" />
-    <meta name="author" content="Nom" />
-    <link href="css/fonts.css" rel="stylesheet" />   <!-- from the Flides starter kit (tools/new_deck.py) -->
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>TODO</title>
+    <meta name="description" content="" />
+    <meta name="author" content="" />
+    <link href="css/fonts.css" rel="stylesheet" />
     <link href="css/style.css" rel="stylesheet" />
     <link href="css/house.css" rel="stylesheet" />
     <link href="css/motion.css" rel="stylesheet" />
     <link href="css/components.css" rel="stylesheet" />
+    <link href="css/scene.css" rel="stylesheet" />
+    <link href="css/bold.css" rel="stylesheet" />
+    <link href="css/deck.css" rel="stylesheet" />
 </head>
 <body>
+<div id="flides" data-motion="cut" data-width="2400" data-height="1350" data-max-scale="8" data-transition-duration="0">
 
-<div id="flides" data-width="1540" data-height="1240" data-max-scale="4">   <!-- safe area: the slide takes at most 88% of the width and 75% of the height; the bar sits in the bottom margin -->
-
-<!-- title: logo top-left, text column, figure card on the right (SKILL 3e) -->
-<div id="title" class="step" data-duration="0" data-x="1200" data-y="0">
-    <!-- <img class="logo" src="img/logo.png" alt="" />  the institution's logo, from the user's assets -->
-    <div class="txt">
-        <div class="kicker">Contexte de la présentation</div>
-        <h1>Titre qui <em>dit</em> le sujet</h1>
-        <p class="lead">Une phrase qui annonce ce que le public saura à la fin.</p>
+<div id="title" class="step core cover" data-starter data-x="0" data-y="0">
+    <div class="in">
+        <p class="kicker">Context</p>
+        <h1>The claim<br>or the question</h1>
+        <p class="by">Name</p>
     </div>
-    <p class="who"><b>Nom Prénom</b><br />Institution, date</p>
-    <div class="fig"><!-- a figure that shows the subject itself: SVG, canvas or image --></div>
+    <aside class="notes">What I say.</aside>
 </div>
 
-<div class="part" data-x="0" data-y="0">
-    <div id="sec1" class="step section unclickable" data-fixed="1" data-x="1062" data-y="496" data-scale="1.5">
-        <div class="sec-num">I</div><div class="sec-name">Première partie</div>
-    </div>
-
-    <!-- a claim, then its support revealed one point per press -->
-    <div id="claim" class="step" data-x="1062" data-y="1106">
-        <div class="txt wide">
-            <div class="kicker"><span class="num">I</span>Première partie</div>
-            <h2>Le titre énonce <em>l'idée</em> de la diapositive</h2>
-        </div>
-        <div class="deriv">
-            <div class="row2 slide_step"><span class="k">1</span><div class="f">Premier point, une phrase.</div></div>
-            <div class="row2 slide_step"><span class="k">2</span><div class="f">Deuxième point, avec une formule \(y_i\,(w^\top x_i + b) \ge 1\).</div></div>
-            <div class="row2 slide_step"><span class="k">3</span><div class="f">Troisième point.</div></div>
-        </div>
-        <p class="punch slide_step">Une phrase de conclusion, dans les mots de l'orateur.</p>
-    </div>
-
-    <!-- a chain built one box per press -->
-    <div id="chain" class="step" data-x="175" data-y="1801">
-        <div class="txt wide">
-            <div class="kicker"><span class="num">I</span>Première partie</div>
-            <h2>Une chaîne construite <em>pas à pas</em></h2>
-        </div>
-        <div class="flow" style="top: 240px; height: 120px">
-            <div class="fb"><b>Étape A</b>ce qu'elle fait</div>
-            <div class="slide_step"><div class="fa"></div><div class="fb"><b>Étape B</b>ce qu'elle fait</div></div>
-            <div class="slide_step"><div class="fa"></div><div class="fb key"><b>Étape C</b>le point clé</div></div>
-        </div>
-    </div>
+<div id="idea" class="step core" data-starter data-x="2000" data-y="0">
+    <div class="txt wide"><h2>One idea, stated</h2></div>
+    <canvas class="scene" data-scene="starter"></canvas>
+    <aside class="notes">Before the first press. [clic] After it. [clic] After the second. <span class="ask">What an expert may ask, and the answer.</span></aside>
 </div>
 
-<div class="part" data-x="0" data-y="0">
-    <div id="sec2" class="step section unclickable" data-fixed="1" data-x="-960" data-y="1203" data-scale="1.5">
-        <div class="sec-num">II</div><div class="sec-name">Conclusion</div>
-    </div>
-    <div id="keep" class="step" data-x="-960" data-y="1813">
-        <div class="txt wide">
-            <div class="kicker"><span class="num">II</span>Conclusion</div>
-            <h2>Ce qu'il faut <em>retenir</em></h2>
-        </div>
-        <div class="habit slide_step" style="top: 190px"><b>1</b><p>Première leçon.</p></div>
-        <div class="habit slide_step" style="top: 290px"><b>2</b><p>Deuxième leçon.</p></div>
-        <div class="habit slide_step" style="top: 390px"><b>3</b><p>Troisième leçon.</p></div>
-    </div>
+<!-- annexes: A opens them, A again comes back. Sources and assumptions live here, not in small print on the slides -->
+<div id="annexes" class="step" data-starter data-fixed="1" data-duration="0" data-x="0" data-y="1600">
+    <div class="txt wide"><h2>Sources</h2></div>
+    <div class="srcs"><p><b>The number</b><span>where it comes from</span></p></div>
 </div>
 
-<!-- backup: skipped by the arrows, reached by a link (jury questions) -->
-<div id="backup" class="step" data-fixed="1" data-duration="0" data-x="120" data-y="3583">
-    <div class="txt wide"><h2>Diapositive de réserve</h2><p class="small">Pour une question prévisible. <a href="#/keep">Retour</a></p></div>
+<div id="overview" class="step" data-x="1000" data-y="0" data-scale="3"></div>
 </div>
+<div id="backup-links"></div>
 
-<!-- overview: last, at the position and scale printed by tools/spiral.py -->
-<div id="overview" class="step" data-duration="1600" data-x="120" data-y="906" data-scale="4.16"></div>
-
-</div>
-
-<div id="backup-links"><a href="#backup">Réserve</a></div>
-
+<script src="js/versions.js"></script>        <!-- ?short, ?print, speaker notes: before everything else -->
+<script src="js/scene-kit.js"></script>
+<script src="js/scene.js"></script>
+<script src="js/scenes.js"></script>
+<script src="js/clips.js"></script>           <!-- Manim clips that wait for the presenter -->
 <script src="js/check-layout.js"></script>
 <script src="js/flides.js"></script>
-<script>flides().init();</script>
+<script>if (window.Scenes) Scenes.start(); if (window.Clips) Clips.start(); if (!Deck.PRINT) flides().init();</script>
 <script src="js/nav.js"></script>
+<script src="js/presenter.js"></script>
+<script src="js/edit.js"></script>             <!-- E: change texts, fonts, colours, notes in the page, then save -->
+<script src="js/screen.js"></script>
 <script src="js/fonttrial.js"></script>
 <script>MathJax = { tex: { inlineMath: [['\\(', '\\)']] }, svg: { fontCache: 'global' } };</script>
-<script id="MathJax-script" src="js/mathjax/tex-svg.js"></script>
+<script id="MathJax-script" src="js/mathjax/tex-svg.js"></script>   <!-- both lines can go if the deck has no formula -->
+<script>if (Deck.PRINT) Deck.print();</script>
 </body>
 </html>

@@ -13,6 +13,7 @@ frames overlap. Each section's name slide sits just above the first slide of its
 Exit code 1 if no layout without overlap was found.
 """
 import math
+import re
 import sys
 
 W, H, MARGIN = 900, 620, 60                    # slide frame
@@ -78,6 +79,8 @@ def frame(slides):
 
 if __name__ == '__main__':
     args = sys.argv[1:]
+    if not all(re.fullmatch(r'b?\d+', a) for a in args):
+        sys.exit(__doc__)
     backups = sum(int(a[1:]) for a in args if a.startswith('b'))      # e.g. b3: three backup slides
     sizes = [int(a) for a in args if not a.startswith('b')] or [1, 5, 3, 3, 5, 3]
     best = None

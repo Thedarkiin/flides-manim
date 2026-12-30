@@ -1,0 +1,8 @@
+/* THIS DECK: the rules of its own slides. Change nothing in the other stylesheets. */
+.live { position: absolute; left: 48px; top: 160px; width: 804px; }
+.live svg { display: block; } .live .ax { stroke: var(--muted); stroke-width: 1.5; fill: none; } .live .cu { stroke: #1259A6; stroke-width: 4; fill: none; stroke-linejoin: round; }
+.live .dr { stroke: var(--hi); stroke-width: 2; stroke-dasharray: 7 6; } .live .pt { fill: var(--hi); }
+.live text { font-family: var(--sans); fill: var(--text); } .live .q { font-size: 20px; fill: var(--muted); } .live .v { font-size: 36px; font-weight: 600; fill: var(--hi); }
+.sl { display: grid; grid-template-columns: 184px 1fr 136px; align-items: center; gap: 24px; margin-top: 48px; font-size: 22px; } .sl b { text-align: right; font-variant-numeric: tabular-nums; } .sl input { accent-color: #1259A6; }
+#merci .big { position: absolute; left: 0; width: 900px; top: 216px; margin: 0; font-size: 104px; line-height: 1.1; color: var(--accent); }
+#merci .small { position: absolute; left: 0; width: 900px; top: 344px; margin: 0; font-size: 26px; color: var(--muted); }

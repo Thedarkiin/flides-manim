@@ -1,0 +1,82 @@
+/* THE LOOK OF THE DECK, after KraftDeck (https://github.com/adam04-D/kraftdeck, MIT, Copyright (c) 2026 adam04-D):
+   warm paper, blue titles in League Gothic capitals, a short orange rule, white cards, orange kept for the one thing to look at.
+   Load after scene.css, before deck.css. A slide holds ONE idea: a title, one visual, at most one or two short lines. Everything else is said (notes).
+   Roles have one size each (frame 900 x 620): cover 88, title 48, sentence 28, card 24, label 20, source 16. */
+@font-face { font-family: "Anton"; font-display: block; src: url("fonts/Anton.ttf") format("truetype"); }   /* offered by the editor */
+@font-face { font-family: "League Gothic"; font-display: block; src: url("fonts/LeagueGothic.ttf") format("truetype"); }   /* SIL Open Font License */
+@font-face { font-family: "Lato"; font-weight: 400 500; font-display: block; src: url("fonts/Lato-Regular.ttf") format("truetype"); }   /* SIL Open Font License, Google Fonts */
+@font-face { font-family: "Lato"; font-weight: 600 700; font-display: block; src: url("fonts/Lato-Bold.ttf") format("truetype"); }
+@font-face { font-family: "Lato"; font-style: italic; font-display: block; src: url("fonts/Lato-Italic.ttf") format("truetype"); }
+:root {
+  --bg: #F7EFE1; --card: #FFFDF8; --line: #D8CBB0;
+  --text: #1C2B39;    /* 12.6:1 on --bg */
+  --muted: #4A5560;   /* 6.7:1 */
+  --accent: #0E4C8F;  /* 7.5:1  the subject */
+  --hi: #BF3B0A;      /* 4.8:1  the one thing to look at */
+  --alt: #0A6F61;     /* 5.3:1  a result */
+  --sans: "Lato", system-ui, sans-serif;
+  --hand: "League Gothic", Impact, sans-serif;
+}
+h1, h2, .big, .numbers b { font-family: var(--hand); font-weight: 400; text-transform: uppercase; letter-spacing: .012em; }
+h2 { font-size: 48px; line-height: 1.1; color: var(--accent); margin: 0; }
+h2::after { content: ""; display: block; width: 52px; height: 5px; margin-top: 12px; border-radius: 3px; background: var(--hi); }
+h1 em, h2 em { color: inherit; }
+.txt, .txt.wide { top: 40px; }
+.scene, .led { top: 144px; border-radius: 0; }
+.line { position: absolute; left: 48px; width: 804px; bottom: 32px; margin: 0; font-size: 26px; line-height: 1.35; text-align: center; }   /* the one sentence under the visual */
+.src { position: absolute; left: 48px; width: 804px; bottom: 0; margin: 0; font-size: 16px; color: var(--muted); text-align: center; }
+
+/* the first and the last slide: centred */
+.cover { text-align: center; }
+.cover .in { position: absolute; left: 0; width: 900px; top: 96px; }
+.cover .kicker { font-size: 24px; font-weight: 400; letter-spacing: 0; text-transform: none; color: var(--accent); margin: 0 0 8px; }
+.cover h1 { font-size: 88px; line-height: 1.05; color: var(--text); text-align: center; margin: 0; }
+.cover h1::after { content: ""; display: block; width: 104px; height: 5px; margin: 24px auto 0; border-radius: 3px; background: var(--hi); }
+.cover .by { font-size: 26px; margin: 24px 0 0; }
+.numbers { display: flex; justify-content: center; gap: 72px; margin-top: 56px; }
+.numbers div { font-size: 20px; line-height: 1.4; color: var(--muted); max-width: 240px; }
+.numbers b { display: block; font-size: 56px; line-height: 1.1; color: var(--accent); white-space: nowrap; }
+.numbers .hot b { color: var(--hi); }
+.numbers.large { position: absolute; left: 48px; width: 804px; top: 216px; margin: 0; }
+.numbers.large b { font-size: 128px; line-height: 1; } .numbers.large div { font-size: 24px; flex: 1; text-align: center; }
+
+/* two or three cards */
+.cards { position: absolute; left: 48px; width: 804px; top: 200px; display: flex; gap: 32px; }
+.cards .c { flex: 1; box-sizing: border-box; min-height: 232px; padding: 32px 24px; display: flex; flex-direction: column; justify-content: center; text-align: center; background: var(--card); border: 2px solid rgba(18, 89, 166, .42); border-radius: 12px; }
+.cards .c b { font-size: 26px; } .cards .c span { font-size: 20px; line-height: 1.4; color: var(--muted); margin-top: 8px; }
+.cards .c strong { font-family: var(--hand); font-weight: 400; font-size: 72px; line-height: 1.1; color: var(--accent); margin-top: 16px; }
+.cards .c.hot { border-color: var(--hi); } .cards .c.hot strong { color: var(--hi); }
+
+/* bars that grow when the slide opens: <div class="bars"><div class="b" style="--v: 74%"><span>name</span><i></i><em>value</em></div> … */
+.bars { position: absolute; left: 48px; width: 804px; top: 192px; display: grid; gap: 32px; }
+.bars .b { display: grid; grid-template-columns: 264px 1fr; align-items: center; column-gap: 16px; font-size: 24px; }
+.bars .b span { text-align: right; } .bars .b div { display: flex; align-items: center; gap: 16px; }
+.bars .b i { height: 48px; width: calc(var(--v) * .74); background: var(--accent); transform-origin: 0 50%; transform: scaleX(0); transition: transform 900ms cubic-bezier(.2, .7, .1, 1) 200ms; }
+.bars .b em { font-style: normal; font-weight: 600; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.bars .b.hot i { background: var(--hi); } .bars .b.hot em { color: var(--hi); }
+.step.active .bars i, .printing .bars i, .flides-on-overview .bars i, body.exploring .bars i { transform: none; }
+
+/* a chain, step by step */
+.flow .fb { padding: 24px 8px; background: var(--card); border: 2px solid var(--accent); border-radius: 10px; color: var(--muted); font-size: 17px; }
+.flow .fb b { color: var(--text); font-size: 20px; } .flow .fb.key { border-color: var(--hi); } .flow .fb.key b { color: var(--hi); }
+
+.flow > .slide_step { flex: 1 1 54px; } .flow .fb { display: flex; flex-direction: column; justify-content: center; font-size: 18px; } .flow .fb b { font-size: 24px; }   /* equal boxes: the arrow's 34 px + the padding */
+.step a, .step a:hover { color: var(--accent); background: none; box-shadow: none; text-shadow: none; text-decoration: underline; text-underline-offset: 3px; padding: 0; border: 0; }
+
+/* a table for the backups */
+.plain { position: absolute; left: 48px; width: 804px; top: 160px; border-collapse: collapse; font-size: 22px; }
+.plain th { background: var(--line); color: var(--accent); text-align: left; padding: 12px 16px; } .plain td { padding: 12px 16px; border-top: 1px solid var(--line); }
+.plain td:last-child, .plain th:last-child { text-align: right; font-variant-numeric: tabular-nums; }
+
+/* section names on the canvas */
+.section .sec-num { font-size: 26px; } .section .sec-name { text-transform: uppercase; font-size: 80px; color: var(--accent); }
+
+/* top right: the name of the part and one dot per slide; bottom: a thin line and the page. Nothing else on the screen. */
+#deck-dots { display: flex; }
+#deck-bar { left: 0; right: 0; padding: 0; } #deck-bar .bar-track { height: 3px; margin: 0; background: var(--line); } #deck-bar .bar-fill { height: 3px; background: var(--accent); }
+#deck-bar .bar-secs { position: absolute; right: 24px; bottom: 16px; } #deck-bar button { display: none; }
+#deck-bar .pg { font-weight: 500; color: var(--accent); pointer-events: auto; cursor: pointer; }
+
+/* a clip melts into the paper: video compression moves the background by one or two levels, a faded edge hides the frame */
+video.led { -webkit-mask: linear-gradient(90deg, transparent, #000 5%, #000 95%, transparent), linear-gradient(transparent, #000 5%, #000 97%, transparent); -webkit-mask-composite: source-in;
+  mask: linear-gradient(90deg, transparent, #000 5%, #000 95%, transparent), linear-gradient(transparent, #000 5%, #000 97%, transparent); mask-composite: intersect; background: none; }
